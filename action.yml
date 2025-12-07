@@ -1,0 +1,66 @@
+name: 'AWS S3 Create Bucket'
+description: 'Create AWS S3 buckets with support for versioning, encryption, and access control'
+author: 'predictr-io'
+
+branding:
+  icon: 'plus-square'
+  color: 'orange'
+
+inputs:
+  # Required parameters
+  bucket-name:
+    description: 'S3 bucket name (must be globally unique and DNS-compliant)'
+    required: true
+
+  # Optional parameters
+  region:
+    description: 'AWS region for the bucket (default: us-east-1)'
+    required: false
+    default: 'us-east-1'
+
+  skip-if-exists:
+    description: 'If "true", succeed without error if bucket already exists (default: "false")'
+    required: false
+    default: 'false'
+
+  versioning:
+    description: 'Enable versioning: "Enabled" or "Suspended" (default: "Suspended")'
+    required: false
+    default: 'Suspended'
+
+  encryption:
+    description: 'Server-side encryption: "AES256" or "aws:kms" (default: "AES256")'
+    required: false
+    default: 'AES256'
+
+  kms-key-id:
+    description: 'KMS key ID for aws:kms encryption (required if encryption is "aws:kms")'
+    required: false
+
+  block-public-access:
+    description: 'Block all public access: "true" or "false" (default: "true")'
+    required: false
+    default: 'true'
+
+  object-lock-enabled:
+    description: 'Enable object lock for compliance: "true" or "false" (default: "false", cannot be changed after creation)'
+    required: false
+    default: 'false'
+
+  tags:
+    description: 'Bucket tags as JSON object (e.g., {"Environment": "production", "Team": "backend"})'
+    required: false
+
+outputs:
+  bucket-name:
+    description: 'Name of the created S3 bucket'
+
+  bucket-arn:
+    description: 'ARN of the created S3 bucket'
+
+  created:
+    description: 'Whether the bucket was newly created ("true") or already existed ("false")'
+
+runs:
+  using: 'node24'
+  main: 'dist/index.js'
